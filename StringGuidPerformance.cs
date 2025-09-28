@@ -5,43 +5,71 @@ using Microsoft.Data.SqlClient;
 
 namespace SqlIdTest
 {
-    public class StringGuidC36Performance
+    public enum CharDataType
+    {
+        Char,
+        Varchar,
+        NVarchar,
+    }
+    
+    public class StringGuidPerformance
     {
         private readonly string _connectionString;
+        private readonly int _charLength;
+        private readonly string _dataType;
+        private readonly string _tableName;
         private readonly Random _random = new Random();
         private readonly List<string> _insertedIds = new List<string>();
 
-        public StringGuidC36Performance(string connectionString)
+        public StringGuidPerformance(string connectionString, CharDataType dataType, int charLength)
         {
             _connectionString = connectionString;
+            _charLength = charLength;
+            _dataType = dataType switch {
+                CharDataType.Char => "char",
+                CharDataType.Varchar => "varchar",
+                CharDataType.NVarchar => "nvarchar",
+                _ => throw new ArgumentOutOfRangeException(nameof(dataType), dataType, null)
+            };
+            _tableName = $"StringGuid{dataType}{_charLength}Test";
         }
 
         public void RunTest()
         {
-            Console.WriteLine("Starting String GUID CHAR(36) Performance Test");
+            Console.WriteLine();
+            Console.WriteLine($"Starting String GUID {_dataType}({_charLength}) Performance Test");
 
             CreateTable();
 
             var startTimestamp = Stopwatch.GetTimestamp();
+            var endTime = startTimestamp + Stopwatch.Frequency * (long)Program.TestDuration.TotalSeconds;
+            int operationCount = 0;
+            int insertCount = 0;
+            int deleteCount = 0;
 
-            for (int i = 0; i < Program.LoopIterations; i++)
+            while (Stopwatch.GetTimestamp() < endTime)
             {
                 if (_random.NextDouble() < 0.66)
                 {
                     InsertRow();
+                    insertCount++;
                 }
                 else
                 {
                     SelectAndDeleteRandomRow();
+                    deleteCount++;
                 }
+                operationCount++;
             }
 
-            var endTimestamp = Stopwatch.GetTimestamp();
-            var elapsedTime = Stopwatch.GetElapsedTime(startTimestamp, endTimestamp);
+            var finalTimestamp = Stopwatch.GetTimestamp();
+            var elapsedTime = Stopwatch.GetElapsedTime(startTimestamp, finalTimestamp);
 
-            Console.WriteLine($"String GUID CHAR(36) Test completed in: {elapsedTime.TotalMilliseconds:F2} ms");
+            Console.WriteLine($"String GUID {_dataType}({_charLength}) Test completed in: {elapsedTime.TotalSeconds:F2} seconds");
+            Console.WriteLine($"Total operations: {operationCount} ({insertCount} inserts, {deleteCount} deletes)");
+            Console.WriteLine($"Operations per second: {operationCount / elapsedTime.TotalSeconds:F2}");
 
-            CleanupTable();
+            //CleanupTable();
         }
 
         private void CreateTable()
@@ -49,12 +77,12 @@ namespace SqlIdTest
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
 
-            var createTableSql = @"
-                IF OBJECT_ID('StringGuidC36Test', 'U') IS NOT NULL
-                    DROP TABLE StringGuidC36Test;
+            var createTableSql = $@"
+                IF OBJECT_ID('{_tableName}', 'U') IS NOT NULL
+                    DROP TABLE {_tableName};
 
-                CREATE TABLE StringGuidC36Test (
-                    Id char(36) PRIMARY KEY,
+                CREATE TABLE {_tableName} (
+                    Id {_dataType}({_charLength}) PRIMARY KEY,
                     Value nvarchar(max)
                 );";
 
@@ -70,7 +98,7 @@ namespace SqlIdTest
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
 
-            var insertSql = "INSERT INTO StringGuidC36Test (Id, Value) VALUES (@Id, @Value)";
+            var insertSql = $"INSERT INTO {_tableName} (Id, Value) VALUES (@Id, @Value)";
             using var command = new SqlCommand(insertSql, connection);
             command.Parameters.AddWithValue("@Id", id);
             command.Parameters.AddWithValue("@Value", value);
@@ -89,7 +117,7 @@ namespace SqlIdTest
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
 
-            var selectSql = "SELECT Value FROM StringGuidC36Test WHERE Id = @Id";
+            var selectSql = $"SELECT Value FROM {_tableName} WHERE Id = @Id";
             using var selectCommand = new SqlCommand(selectSql, connection);
             selectCommand.Parameters.AddWithValue("@Id", idToDelete);
 
@@ -97,7 +125,7 @@ namespace SqlIdTest
 
             if (value != null)
             {
-                var deleteSql = "DELETE FROM StringGuidC36Test WHERE Id = @Id";
+                var deleteSql = $"DELETE FROM {_tableName} WHERE Id = @Id";
                 using var deleteCommand = new SqlCommand(deleteSql, connection);
                 deleteCommand.Parameters.AddWithValue("@Id", idToDelete);
 
@@ -111,7 +139,7 @@ namespace SqlIdTest
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
 
-            var dropTableSql = "DROP TABLE IF EXISTS StringGuidC36Test";
+            var dropTableSql = $"DROP TABLE IF EXISTS {_tableName}";
             using var command = new SqlCommand(dropTableSql, connection);
             command.ExecuteNonQuery();
         }

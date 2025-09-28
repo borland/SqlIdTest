@@ -18,30 +18,40 @@ namespace SqlIdTest
 
         public void RunTest()
         {
+            Console.WriteLine();
             Console.WriteLine("Starting Sequential GUID Performance Test");
 
             CreateTable();
 
             var startTimestamp = Stopwatch.GetTimestamp();
+            var endTime = startTimestamp + Stopwatch.Frequency * (long)Program.TestDuration.TotalSeconds;
+            int operationCount = 0;
+            int insertCount = 0;
+            int deleteCount = 0;
 
-            for (int i = 0; i < Program.LoopIterations; i++)
+            while (Stopwatch.GetTimestamp() < endTime)
             {
                 if (_random.NextDouble() < 0.66)
                 {
                     InsertRow();
+                    insertCount++;
                 }
                 else
                 {
                     SelectAndDeleteRandomRow();
+                    deleteCount++;
                 }
+                operationCount++;
             }
 
-            var endTimestamp = Stopwatch.GetTimestamp();
-            var elapsedTime = Stopwatch.GetElapsedTime(startTimestamp, endTimestamp);
+            var finalTimestamp = Stopwatch.GetTimestamp();
+            var elapsedTime = Stopwatch.GetElapsedTime(startTimestamp, finalTimestamp);
 
-            Console.WriteLine($"Sequential GUID Test completed in: {elapsedTime.TotalMilliseconds:F2} ms");
+            Console.WriteLine($"Sequential GUID Test completed in: {elapsedTime.TotalSeconds:F2} seconds");
+            Console.WriteLine($"Total operations: {operationCount} ({insertCount} inserts, {deleteCount} deletes)");
+            Console.WriteLine($"Operations per second: {operationCount / elapsedTime.TotalSeconds:F2}");
 
-            CleanupTable();
+            //CleanupTable();
         }
 
         private void CreateTable()

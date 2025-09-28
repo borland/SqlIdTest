@@ -4,16 +4,20 @@ namespace SqlIdTest
 {
     class Program
     {
-        public const int LoopIterations = 100000;
-        private static string connectionString = "Server=.;Database=SqlIdTest;User Id=sa;Password=Password01!;TrustServerCertificate=true;";
+        public static readonly TimeSpan TestDuration = TimeSpan.FromSeconds(10);
+        private static string connectionString = "Server=.;Database=SqlIdPerformance;User Id=sa;Password=Password01!;TrustServerCertificate=true;";
 
         static void Main(string[] args)
         {
             Console.WriteLine("SQL Insert Performance Benchmark");
             Console.WriteLine("=================================");
-
-            var randomGuidTest = new RandomGuidPerformance(connectionString);
-            randomGuidTest.RunTest();
+            
+            new RandomGuidPerformance(connectionString).RunTest();
+            new SequentialGuidPerformance(connectionString).RunTest();
+            new StringGuidPerformance(connectionString, CharDataType.Char, 36).RunTest();
+            new StringGuidPerformance(connectionString, CharDataType.Varchar, 36).RunTest();
+            new StringGuidPerformance(connectionString, CharDataType.NVarchar, 36).RunTest();
+            new StringGuidPerformance(connectionString, CharDataType.NVarchar, 450).RunTest();
 
             Console.WriteLine("Press any key to exit...");
             Console.ReadKey();
