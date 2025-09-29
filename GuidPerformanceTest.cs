@@ -1,53 +1,70 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 
 namespace SqlIdTest
 {
-    public enum CharDataType
+    public enum SqlDataType
     {
+        UniqueIdentifier,
         Char,
         Varchar,
         NVarchar,
     }
     
-    public class StringSequentialGuidPerformance
+    public class GuidPerformanceTest<TId>
     {
         private readonly string _connectionString;
-        private readonly int _charLength;
-        private readonly string _dataType;
+        private readonly string _scenarioName;
         private readonly string _tableName;
-        private readonly Random _random = new Random();
-        private readonly List<string> _insertedIds = new List<string>();
+        private readonly string _columnType;
+        private readonly Func<TId> _createNewId;
+        
+        private readonly Random _random = new();
+        private readonly List<TId> _insertedIds = new();
 
-        public StringSequentialGuidPerformance(string connectionString, CharDataType dataType, int charLength)
+        public GuidPerformanceTest(string connectionString, string scenarioName, SqlDataType dataType, int charLength, Func<TId> createNewId)
         {
             _connectionString = connectionString;
-            _charLength = charLength;
-            _dataType = dataType switch {
-                CharDataType.Char => "char",
-                CharDataType.Varchar => "varchar",
-                CharDataType.NVarchar => "nvarchar",
+            _scenarioName = scenarioName;
+            
+            _columnType = (dataType, charLength) switch {
+                (SqlDataType.UniqueIdentifier, _) => "uniqueidentifier",
+                (SqlDataType.Char, var n) => $"char({n})",
+                (SqlDataType.Varchar, var n) => $"varchar({n})",
+                (SqlDataType.NVarchar, var n) =>  $"nvarchar({n})",
                 _ => throw new ArgumentOutOfRangeException(nameof(dataType), dataType, null)
             };
-            _tableName = $"StringGuid{dataType}{_charLength}Test";
+            _createNewId = createNewId;
+            
+            _tableName = Regex.Replace(scenarioName, "[^a-zA-Z0-9]", "");
         }
 
         public void RunTest()
         {
             Console.WriteLine();
-            Console.WriteLine($"Starting String Sequential GUID {_dataType}({_charLength}) Performance Test");
+            Console.WriteLine($"Starting {_scenarioName} Test");
 
             CreateTable();
 
-            var startTimestamp = Stopwatch.GetTimestamp();
-            var endTime = startTimestamp + Stopwatch.Frequency * (long)Program.TestDuration.TotalSeconds;
+            var endTime = Program.TestDuration;
             int operationCount = 0;
             int insertCount = 0;
             int deleteCount = 0;
+            
+            void LogCheckpoint(TimeSpan at)
+            {
+                Console.WriteLine($"At {at}: {operationCount} operations ({insertCount} inserts, {deleteCount} deletes). Operations per second: {operationCount / at.TotalSeconds:F2}");
+            }
+            
+            List<TimeSpan> logCheckpoints = [TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(60), TimeSpan.FromMinutes(3), TimeSpan.FromMinutes(5)];
 
-            while (Stopwatch.GetTimestamp() < endTime)
+            var startTimestamp = Stopwatch.GetTimestamp();
+            var elapsed = Stopwatch.GetElapsedTime(startTimestamp, Stopwatch.GetTimestamp());
+            while (elapsed <= endTime)
             {
                 if (_random.NextDouble() < 0.66)
                 {
@@ -60,15 +77,19 @@ namespace SqlIdTest
                     deleteCount++;
                 }
                 operationCount++;
+
+                elapsed = Stopwatch.GetElapsedTime(startTimestamp, Stopwatch.GetTimestamp());
+
+                if (logCheckpoints.Count >= 0 && elapsed > logCheckpoints[0])
+                {
+                    var checkpoint = logCheckpoints[0];
+                    logCheckpoints.RemoveAt(0);
+                    LogCheckpoint(checkpoint);
+                }
             }
-
-            var finalTimestamp = Stopwatch.GetTimestamp();
-            var elapsedTime = Stopwatch.GetElapsedTime(startTimestamp, finalTimestamp);
-
-            Console.WriteLine($"String Sequential GUID {_dataType}({_charLength}) Test completed in: {elapsedTime.TotalSeconds:F2} seconds");
-            Console.WriteLine($"Total operations: {operationCount} ({insertCount} inserts, {deleteCount} deletes)");
-            Console.WriteLine($"Operations per second: {operationCount / elapsedTime.TotalSeconds:F2}");
-
+            
+            Console.WriteLine($"Completed {_scenarioName} Test");
+            
             //CleanupTable();
         }
 
@@ -82,7 +103,7 @@ namespace SqlIdTest
                     DROP TABLE {_tableName};
 
                 CREATE TABLE {_tableName} (
-                    Id {_dataType}({_charLength}) PRIMARY KEY,
+                    Id {_columnType} PRIMARY KEY,
                     Value nvarchar(max)
                 );";
 
@@ -92,7 +113,7 @@ namespace SqlIdTest
 
         private void InsertRow()
         {
-            var id = SequentialGuidValueGenerator.SingleString();
+            var id = _createNewId();
             var value = $"Test value {DateTime.Now.Ticks}";
 
             using var connection = new SqlConnection(_connectionString);
