@@ -14,10 +14,10 @@ namespace SqlIdTest
             
             new RandomGuidPerformance(connectionString).RunTest();
             new SequentialGuidPerformance(connectionString).RunTest();
-            new StringGuidPerformance(connectionString, CharDataType.Char, 36).RunTest();
-            new StringGuidPerformance(connectionString, CharDataType.Varchar, 36).RunTest();
-            new StringGuidPerformance(connectionString, CharDataType.NVarchar, 36).RunTest();
-            new StringGuidPerformance(connectionString, CharDataType.NVarchar, 450).RunTest();
+            new StringSequentialGuidPerformance(connectionString, CharDataType.Char, 36).RunTest();
+            new StringSequentialGuidPerformance(connectionString, CharDataType.Varchar, 36).RunTest();
+            new StringSequentialGuidPerformance(connectionString, CharDataType.NVarchar, 36).RunTest();
+            new StringSequentialGuidPerformance(connectionString, CharDataType.NVarchar, 450).RunTest();
 
             Console.WriteLine("Press any key to exit...");
             Console.ReadKey();

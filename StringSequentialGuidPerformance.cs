@@ -12,7 +12,7 @@ namespace SqlIdTest
         NVarchar,
     }
     
-    public class StringGuidPerformance
+    public class StringSequentialGuidPerformance
     {
         private readonly string _connectionString;
         private readonly int _charLength;
@@ -21,7 +21,7 @@ namespace SqlIdTest
         private readonly Random _random = new Random();
         private readonly List<string> _insertedIds = new List<string>();
 
-        public StringGuidPerformance(string connectionString, CharDataType dataType, int charLength)
+        public StringSequentialGuidPerformance(string connectionString, CharDataType dataType, int charLength)
         {
             _connectionString = connectionString;
             _charLength = charLength;
@@ -37,7 +37,7 @@ namespace SqlIdTest
         public void RunTest()
         {
             Console.WriteLine();
-            Console.WriteLine($"Starting String GUID {_dataType}({_charLength}) Performance Test");
+            Console.WriteLine($"Starting String Sequential GUID {_dataType}({_charLength}) Performance Test");
 
             CreateTable();
 
@@ -65,7 +65,7 @@ namespace SqlIdTest
             var finalTimestamp = Stopwatch.GetTimestamp();
             var elapsedTime = Stopwatch.GetElapsedTime(startTimestamp, finalTimestamp);
 
-            Console.WriteLine($"String GUID {_dataType}({_charLength}) Test completed in: {elapsedTime.TotalSeconds:F2} seconds");
+            Console.WriteLine($"String Sequential GUID {_dataType}({_charLength}) Test completed in: {elapsedTime.TotalSeconds:F2} seconds");
             Console.WriteLine($"Total operations: {operationCount} ({insertCount} inserts, {deleteCount} deletes)");
             Console.WriteLine($"Operations per second: {operationCount / elapsedTime.TotalSeconds:F2}");
 
