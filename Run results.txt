@@ -1,0 +1,155 @@
+Run results
+
+Starting random guid Test
+At 00:00:01: 964 operations (608 inserts, 356 deletes). Operations per second: 964.00
+At 00:00:05: 4690 operations (3093 inserts, 1597 deletes). Operations per second: 938.00
+At 00:00:10: 9242 operations (6108 inserts, 3134 deletes). Operations per second: 924.20
+At 00:00:30: 24863 operations (16367 inserts, 8496 deletes). Operations per second: 828.77
+At 00:01:00: 47232 operations (31223 inserts, 16009 deletes). Operations per second: 787.20
+At 00:03:00: 151757 operations (100058 inserts, 51699 deletes). Operations per second: 843.09
+Completed random guid Test
+
+    // Second run
+    Starting random guid Test
+    At 00:00:01: 991 operations (632 inserts, 359 deletes). Operations per second: 991.00
+    At 00:00:05: 3507 operations (2283 inserts, 1224 deletes). Operations per second: 701.40
+    At 00:00:10: 7234 operations (4760 inserts, 2474 deletes). Operations per second: 723.40
+    At 00:00:30: 26941 operations (17763 inserts, 9178 deletes). Operations per second: 898.03
+    At 00:01:00: 50602 operations (33383 inserts, 17219 deletes). Operations per second: 843.37
+    At 00:03:00: 149402 operations (98636 inserts, 50766 deletes). Operations per second: 830.01
+    Completed random guid Test
+
+Starting sequential guid Test
+At 00:00:01: 1055 operations (704 inserts, 351 deletes). Operations per second: 1055.00
+At 00:00:05: 4729 operations (3168 inserts, 1561 deletes). Operations per second: 945.80
+At 00:00:10: 9200 operations (6127 inserts, 3073 deletes). Operations per second: 920.00
+At 00:00:30: 25765 operations (17019 inserts, 8746 deletes). Operations per second: 858.83
+At 00:01:00: 51730 operations (34133 inserts, 17597 deletes). Operations per second: 862.17
+At 00:03:00: 157510 operations (103669 inserts, 53841 deletes). Operations per second: 875.06
+Completed sequential guid Test
+
+    // Second run
+    Starting sequential guid Test
+    At 00:00:01: 638 operations (421 inserts, 217 deletes). Operations per second: 638.00
+    At 00:00:05: 3269 operations (2168 inserts, 1101 deletes). Operations per second: 653.80
+    At 00:00:10: 6454 operations (4313 inserts, 2141 deletes). Operations per second: 645.40
+    At 00:00:30: 19760 operations (13048 inserts, 6712 deletes). Operations per second: 658.67
+    At 00:01:00: 40215 operations (26586 inserts, 13629 deletes). Operations per second: 670.25
+    At 00:03:00: 139664 operations (92250 inserts, 47414 deletes). Operations per second: 775.91
+    Completed sequential guid Test
+
+Starting char(36) Test
+At 00:00:01: 667 operations (411 inserts, 256 deletes). Operations per second: 667.00
+At 00:00:05: 3635 operations (2399 inserts, 1236 deletes). Operations per second: 727.00
+At 00:00:10: 6766 operations (4457 inserts, 2309 deletes). Operations per second: 676.60
+At 00:00:30: 16834 operations (11138 inserts, 5696 deletes). Operations per second: 561.13
+At 00:01:00: 26475 operations (17423 inserts, 9052 deletes). Operations per second: 441.25
+At 00:03:00: 54272 operations (35688 inserts, 18584 deletes). Operations per second: 301.51
+Completed char(36) Test
+
+Starting varchar(36) Test
+At 00:00:01: 961 operations (653 inserts, 308 deletes). Operations per second: 961.00
+At 00:00:05: 3967 operations (2646 inserts, 1321 deletes). Operations per second: 793.40
+At 00:00:10: 7081 operations (4719 inserts, 2362 deletes). Operations per second: 708.10
+At 00:00:30: 16696 operations (11052 inserts, 5644 deletes). Operations per second: 556.53
+At 00:01:00: 27544 operations (18204 inserts, 9340 deletes). Operations per second: 459.07
+At 00:03:00: 51426 operations (33984 inserts, 17442 deletes). Operations per second: 285.70
+Completed varchar(36) Test
+
+Starting nvarchar(36) Test
+At 00:00:01: 663 operations (445 inserts, 218 deletes). Operations per second: 663.00
+At 00:00:05: 3660 operations (2436 inserts, 1224 deletes). Operations per second: 732.00
+At 00:00:10: 8475 operations (5640 inserts, 2835 deletes). Operations per second: 847.50
+At 00:00:30: 27601 operations (18230 inserts, 9371 deletes). Operations per second: 920.03
+At 00:01:00: 50253 operations (33198 inserts, 17055 deletes). Operations per second: 837.55
+At 00:03:00: 151929 operations (100565 inserts, 51364 deletes). Operations per second: 844.05
+Completed nvarchar(36) Test
+
+Starting nvarchar(450) Test
+At 00:00:01: 1003 operations (675 inserts, 328 deletes). Operations per second: 1003.00
+At 00:00:05: 5083 operations (3332 inserts, 1751 deletes). Operations per second: 1016.60
+At 00:00:10: 10339 operations (6747 inserts, 3592 deletes). Operations per second: 1033.90
+At 00:00:30: 29857 operations (19684 inserts, 10173 deletes). Operations per second: 995.23
+At 00:01:00: 60260 operations (39790 inserts, 20470 deletes). Operations per second: 1004.33
+At 00:03:00: 172445 operations (113743 inserts, 58702 deletes). Operations per second: 958.03
+Completed nvarchar(450) Test
+
+
+TableSchema	TableName	RowCounts	TableTotalSpaceMB	TableUsedSpaceMB	TableDataSpaceMB	IndexName	IndexType	IndexRows	IndexTotalSpaceMB	IndexUsedSpaceMB	IndexFragmentationPct
+dbo	RandomGuidTest	3158	0.45	0.43	0.41	PK__RandomGu__3214EC07C43E2C65	CLUSTERED	3158	0.445312	0.429687	98.11320754716981
+dbo	SequentialGuidTest	2931	0.51	0.48	0.47	PK__Sequenti__3214EC0708BF9B01	CLUSTERED	2931	0.507812	0.484375	1.6666666666666667
+dbo	StringGuidC36Test	2337	0.51	0.51	0.49	PK__StringGu__3214EC0783225F0E	CLUSTERED	2337	0.507812	0.507812	1.5873015873015872
+dbo	StringGuidNC36Test	3762	1.13	1.07	1.04	PK__StringGu__3214EC075C4F4017	CLUSTERED	3762	1.132812	1.070312	1.5037593984962405
+dbo	StringGuidNV36Test	2859	0.88	0.85	0.82	PK__StringGu__3214EC07B679B758	CLUSTERED	2859	0.882812	0.851562	1.9047619047619049
+dbo	StringGuidNV450Test	2189	0.63	0.63	0.62	PK__StringGu__3214EC072256A4D8	CLUSTERED	2189	0.632812	0.632812	1.2658227848101267
+
+----- Query to setup/reset database -----
+
+use [master]
+
+ALTER DATABASE [SqlIdPerformance] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+
+DROP DATABASE [SqlIdPerformance]
+
+create database SqlIdPerformance
+
+ALTER DATABASE [SqlIdPerformance] SET RECOVERY SIMPLE
+
+
+----- Query to get fragmentation and sizes -----
+
+SET NOCOUNT ON;
+
+-- Get list of user tables
+SELECT 
+    SCHEMA_NAME(t.schema_id) AS TableSchema,
+    t.name AS TableName,
+    p.rows AS RowCounts,
+    SUM(a.total_pages) * 8 AS TotalSpaceKB, 
+    SUM(a.used_pages) * 8 AS UsedSpaceKB,
+    SUM(a.data_pages) * 8 AS DataSpaceKB
+INTO #TableSizes
+FROM 
+    sys.tables t
+    INNER JOIN sys.indexes i ON t.object_id = i.object_id
+    INNER JOIN sys.partitions p ON t.object_id = p.object_id AND i.index_id = p.index_id
+    INNER JOIN sys.allocation_units a ON p.partition_id = a.container_id
+WHERE 
+    t.is_ms_shipped = 0
+    AND i.object_id > 255
+GROUP BY 
+    t.schema_id, t.name, p.rows;
+
+-- Index details including fragmentation and size
+SELECT
+    ts.TableSchema,
+    ts.TableName,
+    ts.RowCounts,
+    CAST(ts.TotalSpaceKB/1024.0 AS DECIMAL(18,2)) AS TableTotalSpaceMB,
+    CAST(ts.UsedSpaceKB/1024.0 AS DECIMAL(18,2)) AS TableUsedSpaceMB,
+    CAST(ts.DataSpaceKB/1024.0 AS DECIMAL(18,2)) AS TableDataSpaceMB,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    p.rows AS IndexRows,
+    (SUM(a.total_pages) * 8) / 1024.0 AS IndexTotalSpaceMB,
+    (SUM(a.used_pages) * 8) / 1024.0 AS IndexUsedSpaceMB,
+    ips.avg_fragmentation_in_percent AS IndexFragmentationPct
+FROM 
+    sys.tables t
+    INNER JOIN sys.indexes i ON t.object_id = i.object_id
+    INNER JOIN sys.partitions p ON i.object_id = p.object_id AND i.index_id = p.index_id
+    INNER JOIN sys.allocation_units a ON p.partition_id = a.container_id
+    INNER JOIN #TableSizes ts ON ts.TableSchema = SCHEMA_NAME(t.schema_id) AND ts.TableName = t.name
+    LEFT JOIN sys.dm_db_index_physical_stats (DB_ID(), NULL, NULL, NULL, 'LIMITED') ips 
+        ON ips.object_id = i.object_id AND ips.index_id = i.index_id AND ips.partition_number = p.partition_number
+WHERE 
+    i.index_id > 0    -- Only show actual indexes (non-Heap)
+    AND t.is_ms_shipped = 0
+GROUP BY
+    ts.TableSchema, ts.TableName, ts.RowCounts, ts.TotalSpaceKB, ts.UsedSpaceKB, ts.DataSpaceKB,
+    i.name, i.type_desc, p.rows,
+    ips.avg_fragmentation_in_percent, i.object_id, i.index_id, p.partition_number
+ORDER BY 
+    ts.TableSchema, ts.TableName, i.type_desc, i.name;
+
+DROP TABLE #TableSizes;
